@@ -1,0 +1,33 @@
+# One-click deploy on Render: New > Blueprint > select this repo.
+services:
+  - type: web
+    name: constituency-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/constituency.db
+      - key: CORS_ORIGINS
+        sync: false   # set to your frontend URL after first deploy
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_COORDINATOR_PASSWORD
+        sync: false
+      - key: SEED_VIEWER_PASSWORD
+        sync: false
+  - type: web
+    name: constituency-dashboard
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false   # set to the backend URL, e.g. https://constituency-api.onrender.com
