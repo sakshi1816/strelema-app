@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import AnalyticsCharts from './AnalyticsCharts';
 
 const fmt = (n) => Number(n).toLocaleString('en-IN');
 
@@ -38,7 +39,6 @@ export default function Dashboard() {
   const { profile, totals } = overview;
   const gs = analytics.grievanceStatus;
   const selected = wards.find((w) => w.id === selectedId) || null;
-  const color = { Positive: 'var(--green)', Neutral: '#8b97b1', Negative: 'var(--red)' };
 
   return (
     <>
@@ -112,15 +112,9 @@ export default function Dashboard() {
               </ul>
             )}
           </section>
-          <section className="card">
-            <h2>Citizen sentiment</h2>
-            <div className="stack" role="img" aria-label={analytics.sentiment.map((s) => `${s.label} ${s.percent}%`).join(', ')}>
-              {analytics.sentiment.map((s) => <i key={s.label} style={{ width: `${s.percent}%`, background: color[s.label] }} />)}
-            </div>
-            <div className="legend">{analytics.sentiment.map((s) => <span key={s.label}><i className={`dot ${s.label}`} />{s.label} {s.percent}%</span>)}</div>
-          </section>
         </aside>
       </div>
+      <AnalyticsCharts analytics={analytics} categories={overview.meta.categories} />
     </>
   );
 }
