@@ -1,58 +1,87 @@
-## Deployment on Vercel
+# Strelema – Constituency Operations Dashboard
 
-The frontend of the Strelema Constituency Operations Dashboard can be deployed using Vercel.
+A full-stack web application designed to manage constituency operations, monitor ward-level statistics, and track citizen grievances through a centralized dashboard.
 
-### 1. Push Code to GitHub
+## Features
 
-Run the following commands from the project root directory:
+- **Interactive Dashboard:** KPI cards, ward-wise statistics, bar charts, and pie charts.
+- **Grievance Management:** Register, search, filter, and track citizen complaints.
+- **Draft Recovery:** Automatically saves incomplete forms using localStorage.
+- **Authentication:** JWT-based authentication and role-based access control.
+- **Duplicate Prevention:** Idempotency mechanism to prevent duplicate grievance submissions.
+- **REST API:** Structured backend architecture for managing application data.
+
+## Tech Stack
+
+- **Frontend:** React.js, Vite, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** SQLite
+- **Authentication:** JWT, bcryptjs
+- **Testing:** Jest, Supertest
+- **Deployment:** Vercel (Frontend)
+
+## Project Structure
+
+```text
+Strelema/
+├── frontend/
+├── backend/
+│   ├── src/
+│   │   ├── routes/
+│   │   ├── controllers/
+│   │   ├── services/
+│   │   ├── repositories/
+│   │   └── middleware/
+│   └── tests/
+└── README.md
+```
+
+## Installation
+
+**1. Clone the repository**
 
 ```bash
-git add .
-git commit -m "Update dashboard UI and charts"
-git push origin main
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd <PROJECT_FOLDER>
 ```
 
-### 2. Deploy on Vercel
+**2. Setup Backend**
 
-1. Visit [Vercel](https://vercel.com/).
-2. Log in using your GitHub account.
-3. Import the Strelema GitHub repository or open the existing Vercel project.
-4. Configure the following build settings:
-
-| Configuration | Value |
-|---|---|
-| Framework Preset | Vite |
-| Root Directory | `frontend` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-
-5. Configure the required environment variables.
-6. Click **Deploy**.
-
-### 3. Automatic Deployment
-
-Once the GitHub repository is connected to Vercel, every new commit pushed to the configured production branch automatically triggers a new deployment.
-
-### 4. Environment Configuration
-
-Configure the frontend API URL using the appropriate environment variable:
-
-```env
-VITE_API_URL=https://your-backend-url
+```bash
+cd backend
+npm install
 ```
 
-Replace the example URL with your actual deployed backend URL.
+Create a `.env` file using `.env.example`, configure the required variables, and run:
 
-**Note:** The backend must be hosted separately on a server that supports Node.js and provides access to persistent storage. Vercel frontend deployment alone does not deploy the SQLite database or backend server.
+```bash
+npm run seed
+npm run dev
+```
 
-### 5. Verify Deployment
+**3. Setup Frontend**
 
-After successful deployment:
+Open another terminal:
 
-- Open the generated Vercel URL.
-- Verify that the login page loads.
-- Check dashboard analytics and charts.
-- Test grievance submission and tracking.
-- Verify API connectivity and status updates.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-The application is now accessible through its Vercel deployment URL.
+Open `http://localhost:5173` in your browser.
+
+## Testing
+
+```bash
+cd backend
+npm test
+```
+
+## Deployment
+
+The frontend can be deployed through Vercel by connecting the GitHub repository, selecting `frontend` as the root directory, and configuring the Vite build settings. The backend must be hosted separately.
+
+## Objective
+
+To simplify constituency operations through centralized grievance management, secure data handling, and interactive analytics.
