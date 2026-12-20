@@ -1,12 +1,28 @@
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = 'jest-only-secret';
+process.env.SEED_ADMIN_PASSWORD = 'Admin#Test1';
 process.env.SEED_COORDINATOR_PASSWORD = 'Coord#Test1';
 process.env.SEED_VIEWER_PASSWORD = 'Viewer#Test1';
 
 const request = require('supertest');
+const config = require('../src/config');
 const { createDb } = require('../src/db');
 const { seed } = require('../src/seed');
 const { createApp } = require('../src/app');
+
+describe('seed configuration', () => {
+  it('requires explicit passwords for every demo role', () => {
+    const db = createDb(':memory:');
+    const password = config.seedPasswords.viewer;
+    config.seedPasswords.viewer = undefined;
+    try {
+      expect(() => seed(db, { reset: true })).toThrow('SEED_VIEWER_PASSWORD');
+    } finally {
+      config.seedPasswords.viewer = password;
+      db.close();
+    }
+  });
+});
 
 let app;
 beforeAll(() => {

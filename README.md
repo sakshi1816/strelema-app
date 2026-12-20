@@ -13,17 +13,18 @@ Leadership sees the constituency profile, KPIs and a ward-level analytics report
 
 ## Quick start (local)
 
-Requires Node 18+.
+Requires Node 22+.
 
 ```bash
-# 1. Backend
+# 1. Backend (PowerShell)
 cd backend
-cp .env.example .env          # then set JWT_SECRET (see comment inside the file)
+Copy-Item .env.example .env
+# Set JWT_SECRET and all three SEED_*_PASSWORD values in .env before seeding
 npm install
 npm run seed                  # repeatable: wipes and re-creates demo data
 npm run dev                   # http://localhost:4000
 
-# 2. Frontend (new terminal)
+# 2. Frontend (new terminal, from the project root)
 cd frontend
 npm install
 npm run dev                   # http://localhost:5173  (proxies /api to :4000)
@@ -31,7 +32,7 @@ npm run dev                   # http://localhost:5173  (proxies /api to :4000)
 
 Generate a secret: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
 
-**Demo users** (passwords come from `SEED_*_PASSWORD` in `.env`; defaults if unset): `admin / Admin@12345`, `coordinator / Coord@12345`, `viewer / Viewer@12345`.
+Set `SEED_ADMIN_PASSWORD`, `SEED_COORDINATOR_PASSWORD`, and `SEED_VIEWER_PASSWORD` in `backend/.env`; the app has no fallback demo passwords. Use the values you set to sign in as `admin`, `coordinator`, or `viewer`.
 The viewer can read but gets **403** when changing a status.
 
 ## Run the tests

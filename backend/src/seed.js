@@ -35,10 +35,19 @@ function rng(seed) {
 
 function seed(db, { reset = false } = {}) {
   if (!reset && db.prepare('SELECT 1 FROM constituency_profile').get()) return false;
+  const missingPasswords = Object.entries(config.seedPasswords)
+    .filter(([, password]) => !password)
+    .map(([role]) => `SEED_${role.toUpperCase()}_PASSWORD`);
+  if (missingPasswords.length) {
+    throw new Error(`Set ${missingPasswords.join(', ')} before seeding demo users.`);
+  }
+
   const r = rng(2026);
   const pick = (arr) => arr[Math.floor(r() * arr.length)];
   db.transaction(() => {
     ['grievances', 'users', 'wards', 'constituency_profile'].forEach((t) => db.prepare(`DELETE FROM ${t}`).run());
+    ['grievances', 'users', 'wards'].forEach((t) =>
+      db.prepare(`DELETE FROM sqlite_sequence WHERE name = ?`).run(t));
     db.prepare('INSERT INTO constituency_profile VALUES (1, ?, ?, ?, ?)')
       .run('Siddharth Shirole', 'Shivajinagar', 'Pune', 'Maharashtra');
     const addWard = db.prepare('INSERT INTO wards (name, total_voters, booth_count, voters_contacted) VALUES (?, ?, ?, ?)');

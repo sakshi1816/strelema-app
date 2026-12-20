@@ -13,8 +13,8 @@ module.exports = {
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:5173')
     .split(',').map((s) => s.trim()).filter(Boolean),
   seedPasswords: {
-    admin: process.env.SEED_ADMIN_PASSWORD || 'Admin@12345',
-    coordinator: process.env.SEED_COORDINATOR_PASSWORD || 'Coord@12345',
-    viewer: process.env.SEED_VIEWER_PASSWORD || 'Viewer@12345',
+    admin: process.env.SEED_ADMIN_PASSWORD,
+    coordinator: process.env.SEED_COORDINATOR_PASSWORD,
+    viewer: process.env.SEED_VIEWER_PASSWORD,
   },
 };
